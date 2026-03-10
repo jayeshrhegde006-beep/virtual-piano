@@ -1,67 +1,84 @@
-# MIDI to Virtual Piano Converter
+# 🎹 Virtual Piano
 
-Our partner application can be found over here: [MIDIPlusPlus](https://github.com/Zephkek/MIDIPlusPlus), featuring a ton of improvements and optimization.
+A **Python-based Virtual Piano** that allows users to play piano notes using their computer keyboard. The system reads MIDI files, converts them into a readable format, and maps them to keyboard inputs so users can trigger notes through global hotkeys.
 
-## 💬 Join the Community
+---
 
-Need help or want to connect with others using the program? Join our [Discord server](https://discord.gg/Z4msASBqrR).
+## 🚀 Features
+- Play piano notes using your **computer keyboard**
+- **Global hotkey support** for triggering notes
+- **MIDI file parsing** and conversion
+- Simple **command-line interface**
+- Lightweight and runs locally
 
-Easily convert MIDI files into virtual piano sheet music for manual play or automated playback on platforms like [Virtual Piano](https://virtualpiano.net) and Roblox pianos.
+---
 
-## 🎹 Features
+## 🛠️ Tech Stack
 
-- **MIDI to Virtual Piano Sheet Conversion**: Quickly convert MIDI files into sheet music compatible with virtual pianos.
-- **Automated and Manual Playback**: Choose between automated playback or manual control for playing the music.
-- **Human-Like Playback with Legit Mode**: Simulate a human playing style with natural timing variations.
-- **Playback Speed Control**: Adjust the playback speed to match your preference.
-- **Auto Tempo Adjustment**: Automatically adjusts the tempo to suit the song.
-- **Simple Setup**: Easy to install and run with minimal configuration.
+| Component | Technology | Role |
+|-----------|------------|------|
+| **Frontend** | Python CLI, `pynput` | User interaction and global keyboard hotkey detection |
+| **Backend** | Python 3.x | Handles MIDI parsing and binary-to-text conversion |
+| **Database** | Local File System (`.mid`, `.txt`) | Stores songs, mapped sheets, and logs |
+| **Integrations** | `pynput` | Connects the application with the OS keyboard buffer |
 
-## ⚠️ Important Information
+---
 
-This program uses the Python `pynput` library to simulate key presses. Some antivirus software may flag this as suspicious behavior. The executable files are created using `pyinstaller --onefile`, which bundles the Python program and its dependencies into a single, portable executable. You are encouraged to review the scripts and generate the executable yourself for added security.
+## 📂 Project Structure
 
-## 🚀 Getting Started
+```
+virtual-piano/
+│
+├── songs/              # MIDI files
+├── sheets/             # Converted text sheet music
+├── logs/               # Execution logs
+├── main.py             # Main application script
+├── midi_parser.py      # MIDI to text conversion logic
+├── key_mapper.py       # Keyboard mapping logic
+└── README.md
+```
 
-### Prerequisites
+---
 
-Ensure you have Python installed and added to your system PATH.
+## ⚙️ Installation
 
-### Installation
+1. Clone the repository
 
-1. **Download or Clone**: Visit the [releases page](https://github.com/Stereo101/python-MidiToVirtualPianoMacro/releases) and download the latest release for your operating system, or clone the repository:
+```bash
+git clone https://github.com/yourusername/virtual-piano.git
+cd virtual-piano
+```
 
-    ```bash
-    git clone https://github.com/Stereo101/python-MidiToVirtualPianoMacro
-    ```
+2. Install dependencies
 
-2. **Extract Files**: Extract the contents of `pyMIDI` and `playSong`. Add your MIDI files to the `midi` directory.
+```bash
+pip install pynput
+```
 
-3. **Install Dependencies**: Open your terminal (Command Prompt for Windows, Terminal for macOS and Linux) and install the required Python library:
+3. Run the program
 
-    ```bash
-    pip install pynput
-    ```
+```bash
+python main.py
+```
 
-4. **Run the Program**:
+---
 
-   - Execute `pyMIDI` in your terminal. The program will list available songs from the `midi` directory.
-   - Select a song to generate several files:
-     - `song.txt`: The program reads this file to play the song.
-     - `midiRecord.txt`: A debug log detailing the conversion process.
-     - `SheetConversion.txt`: A human-readable version of `song.txt` displaying the notes in a more understandable format.
-   - The program will wait for you to press the `Delete` key. Switch to your target application (e.g., Virtual Piano) and press `Delete` to start the automated playback.
+## 🎼 How It Works
 
-## 📚 Tutorials and Demos
+1. The program loads a **MIDI file**.
+2. MIDI data is converted into **text-based note instructions**.
+3. Notes are mapped to **keyboard keys**.
+4. Users trigger notes using **global hotkeys**.
 
-### Volcaniks' YouTube Guide
-- [Watch the guide](https://www.youtube.com/watch?v=U1a6-y5X8BQ)
+---
 
-### Prizels' YouTube Guide
-- [Watch the guide](https://www.youtube.com/watch?v=QsLP5m1MB3k)
+## 📌 Future Improvements
+- GUI version of the piano
+- Real-time MIDI playback
+- Support for multiple instruments
+- Custom key mapping
 
-### ⚠️ Shady Instruction Videos
+---
 
-These videos link to potentially unsafe third-party downloads. Proceed with caution:
-- [Video 1](https://www.youtube.com/watch?v=wNDSCnH23eQ)
-- [Video 2](https://www.youtube.com/watch?v=6kt07i82QlE)
+## 👨‍💻 Author
+Developed as a Python project for learning **keyboard input handling and MIDI processing**.
